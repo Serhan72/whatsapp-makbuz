@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Satış Makbuzu</title>
+    <style>
+        body {
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            color: #444;
+            margin: 0;
+            padding: 40px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- ÜST KISIM (HEADER) --- */
+        .header {
+            width: 100%;
+            margin-bottom: 40px;
+            overflow: hidden;
+            /* Clearfix */
+        }
+
+        .logo-box {
+            float: left;
+            width: 50%;
+        }
+
+        .logo-box img {
+            max-height: 90px;
+            /* Logo büyütüldü */
+            width: auto;
+        }
+
+        .header-right {
+            float: right;
+            width: 40%;
+            text-align: right;
+        }
+
+        .header-right h2 {
+            font-size: 18px;
+            font-weight: normal;
+            text-transform: uppercase;
+            margin: 0 0 10px 0;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        .meta-info {
+            font-size: 12px;
+            color: #888;
+            line-height: 1.6;
+        }
+
+        /* --- BİLGİ ALANI (TUTAR VE MÜŞTERİ) --- */
+        .info-section {
+            width: 100%;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 20px;
+            display: table;
+            /* PDF motoru için tablo gibi davranması daha güvenli */
+        }
+
+        .info-left {
+            display: table-cell;
+            vertical-align: top;
+            width: 40%;
+        }
+
+        .info-right {
+            display: table-cell;
+            vertical-align: top;
+            width: 60%;
+            text-align: right;
+            /* Müşteriyi sağa yasla */
+        }
+
+        .label-sm {
+            font-size: 12px;
+            font-weight: bold;
+            color: #666;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .big-price {
+            font-size: 34px;
+            font-weight: bold;
+            color: #333;
+            letter-spacing: -1px;
+        }
+
+        .customer-name {
+            font-size: 18px;
+            font-weight: 800;
+            /* Daha kalın */
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            color: #000;
+        }
+
+        .customer-details {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* --- TABLO --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            margin-top: 10px;
+        }
+
+        th {
+            text-align: left;
+            padding: 12px 5px;
+            border-top: 2px solid #ddd;
+            border-bottom: 2px solid #ddd;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #333;
+            font-weight: bold;
+            background-color: #f9f9f9;
+        }
+
+        td {
+            padding: 15px 5px;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+            font-size: 13px;
+        }
+
+        .col-right {
+            text-align: right;
+        }
+
+        .col-center {
+            text-align: center;
+        }
+
+        /* --- ÖZET (SAĞA YASLI) --- */
+        .summary-container {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .summary-box {
+            float: right;
+            /* Kutuyu sağa at */
+            width: 300px;
+            text-align: right;
+        }
+
+        .summary-row {
+            margin-bottom: 6px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .summary-row span:first-child {
+            margin-right: 20px;
+            /* Etiket ile sayı arası boşluk */
+        }
+
+        .grand-total {
+            font-size: 16px;
+            font-weight: bold;
+            border-top: 2px solid #333;
+            padding-top: 12px;
+            margin-top: 10px;
+            color: #000;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            margin-top: 60px;
+            display: table;
+            width: 100%;
+        }
+
+        .footer-left {
+            display: table-cell;
+            width: 60%;
+            vertical-align: top;
+            font-size: 11px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .footer-right {
+            display: table-cell;
+            width: 40%;
+            vertical-align: top;
+            text-align: right;
+            /* İmza sağa yaslı */
+            padding-right: 20px;
+        }
+
+        .bank-title {
+            font-weight: bold;
+            color: #333;
+            text-decoration: underline;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .signature-area {
+            text-align: center;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .signature-line {
+            width: 150px;
+            border-bottom: 1px solid #999;
+            margin-bottom: 10px;
+            height: 50px;
+            /* İmza boşluğu */
+        }
+
+        /* Temizleme */
+        .clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <div class="logo-box">
+                {% if logo_yolu %}
+                <img src="{{ logo_yolu }}" alt="Logo">
+                {% else %}
+                <h1>DARA</h1>
+                {% endif %}
+            </div>
+            <div class="header-right">
+                <h2>SATIŞ VE TAHSİLAT MAKBUZU</h2>
+                <div class="meta-info">
+                    Makbuz No: {{ makbuz_no }}<br>
+                    Tarih: {{ tarih }}<br>
+                    İşlem Bilgisi: Satış
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <div class="info-left">
+                <span class="label-sm">Tahsil Edilen Tutar</span>
+                <div class="big-price">₺{{ toplam_tutar }}</div>
+            </div>
+
+            <div class="info-right">
+                <span class="label-sm">MÜŞTERİ:</span>
+                <div class="customer-name">{{ musteri_adi }}</div>
+                <div class="customer-details">
+                    {{ musteri_adres }}<br>
+                    {{ musteri_tel }}
+                </div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th width="50%">ÜRÜN</th>
+                    <th class="col-right">BİRİM FİYAT</th>
+                    <th class="col-center">ADET</th>
+                    <th class="col-right">TUTAR</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for urun in urunler %}
+                <tr>
+                    <td>
+                        <span style="font-weight: bold; color: #333;">{{ urun.urun_adi }}</span>
+                        <br><span style="color: #777; font-size: 11px;">({{ urun.varyant }})</span>
+                    </td>
+                    <td class="col-right">₺{{ urun.birim_fiyat }}</td>
+                    <td class="col-center">{{ urun.adet }}</td>
+                    <td class="col-right">₺{{ urun.toplam }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="summary-container clearfix">
+            <div class="summary-box">
+                <div class="summary-row">
+                    <span>Ara Toplam:</span> <strong>₺{{ toplam_tutar }}</strong>
+                </div>
+                <div class="summary-row">
+                    <span>İndirim:</span> <strong>₺0</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Kargo:</span> <strong>ALICI ÖDER</strong>
+                </div>
+                <div class="summary-row">
+                    <span>KDV:</span> <strong>Dahil</strong>
+                </div>
+                <div class="grand-total summary-row">
+                    <span>GENEL TOPLAM:</span> <strong>₺{{ toplam_tutar }}</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-left">
+                <span class="bank-title">ÖDEME BİLGİLERİ:</span>
+                Ödeme Yöntemi: Havale / EFT<br>
+                Banka: T.C. Ziraat Bankası A.Ş.<br>
+                IBAN: TR 0900 0100 4001 8148 8193 5004<br>
+                Durum: <u>Tahsil edilmiştir.</u>
+                <br><br>
+                <strong>Dara Giyim'i tercih ettiğiniz için teşekkürler.</strong>
+                <br><br>
+                <div style="font-size: 10px; color: #888;">
+                    İLETİŞİM: +90 501 700 47 72 | Batman / Türkiye | destek@daragiyim.com
+                </div>
+            </div>
+
+            <div class="footer-right">
+                <div class="signature-area">
+                    <div class="signature-line">
+                    </div>
+                    M. Emin İnan<br>
+                    (İmza / Kaşe)
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
